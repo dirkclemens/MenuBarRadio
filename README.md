@@ -2,8 +2,6 @@
 
 MenuBarRadio is a macOS `MenuBarExtra` app for streaming internet radio with rich, automatically enriched now-playing information. Beyond simple play/pause and station management, it parses live stream metadata, cross-references it against MusicBrainz, the iTunes Search API, and the Cover Art Archive to fill in artist, title, release year, and artwork, and can even fetch lyrics via LRCLIB — all shown directly in the menu bar popover.
 
-Fully vibe coded / agentic coded using GPT-5.3-Codex.
-
 ---
 
 ## Screenshots
@@ -65,7 +63,7 @@ Fully vibe coded / agentic coded using GPT-5.3-Codex.
 | | |
 |---|---|
 | macOS | 14.0 Sonoma or later |
-| Architecture | Apple Silicon only |
+| Architecture | Universal (Apple Silicon and Intel) |
 
 ---
 
@@ -90,7 +88,7 @@ The unit tests (Swift Testing, `MenuBarRadioTests/`) cover metadata parsing, set
 
 ### Prebuilt DMG
 
-A ready-to-run build is available as `MenuBarRadio.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
+A ready-to-run build is available as `MenuBarRadio.dmg` (ad-hoc signed, Universal: Apple Silicon and Intel). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/MenuBarRadio.app
