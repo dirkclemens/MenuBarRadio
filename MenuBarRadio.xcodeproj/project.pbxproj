@@ -46,6 +46,9 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				F4DFF3378EB661E8757B515E /* AboutKit in Frameworks */,
+			);
 		};
 		43CE44E42F5F465F00F599AD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -101,6 +104,9 @@
 			productName = MenuBarRadio;
 			productReference = 43CE44C22F5F465F00F599AD /* MenuBarRadio.app */;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				40C28E107C586A4537FF1C03 /* AboutKit */,
+			);
 		};
 		43CE44E22F5F465F00F599AD /* MenuBarRadioTests */ = {
 			isa = PBXNativeTarget;
@@ -160,6 +166,9 @@
 			targets = (
 				43CE44C12F5F465F00F599AD /* MenuBarRadio */,
 				43CE44E22F5F465F00F599AD /* MenuBarRadioTests */,
+			);
+			packageReferences = (
+				3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -500,6 +509,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		40C28E107C586A4537FF1C03 /* AboutKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */;
+			productName = AboutKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dirkclemens/AboutKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin PBXBuildFile section */
+		F4DFF3378EB661E8757B515E /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = 40C28E107C586A4537FF1C03 /* AboutKit */; };
+/* End PBXBuildFile section */
 	};
 	rootObject = 43CE44BA2F5F465F00F599AD /* Project object */;
 }
