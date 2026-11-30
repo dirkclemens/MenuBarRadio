@@ -36,11 +36,11 @@ struct ArtworkPopupContent: View {
                 Spacer()
 
                 VStack(spacing: 0) {
-                    Text(metadata.title ?? "No title metadata")
+                    Text(metadata.title ?? String(localized: "No title metadata"))
                         .font(.headline)
                         .lineLimit(2)
                     HStack(spacing: 6) {
-                        Text(metadata.artist ?? "Unknown artist")
+                        Text(metadata.artist ?? String(localized: "Unknown artist"))
                             .font(.subheadline)
                             .lineLimit(1)
                         if let album = metadata.album, !album.isEmpty {

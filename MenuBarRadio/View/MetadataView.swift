@@ -13,10 +13,10 @@ struct MetadataView: View {
         HStack(alignment: .top, spacing: 12) {
             ArtworkView(metadata: player.nowPlaying)
             VStack(alignment: .leading, spacing: 4) {
-                Text(player.nowPlaying.title ?? "No title metadata")
+                Text(player.nowPlaying.title ?? String(localized: "No title metadata"))
                     .font(.headline)
                     .lineLimit(2)
-                Text(player.nowPlaying.artist ?? "Unknown artist")
+                Text(player.nowPlaying.artist ?? String(localized: "Unknown artist"))
                     .font(.subheadline)
                     .bold()
                     .lineLimit(1)
@@ -41,7 +41,7 @@ struct MetadataView: View {
                 Divider().frame(height: 1).background(.windowBackground)
                 
                 if let station = player.currentStation {
-                    let label = station.name.isEmpty ? "Unknown Station" : "Station: \(station.name)"
+                    let label = station.name.isEmpty ? String(localized: "Unknown Station") : String(localized: "Station: \(station.name)")
                     if let url = station.homepageURL ?? URL(string: station.streamURL) {
                         Link(label, destination: url)
                             .font(.caption)
@@ -168,7 +168,7 @@ struct MetadataView: View {
 
     private func loadLyrics() {
         guard let query = lyricsQuery else {
-            lyricsState = .error("Missing artist or title.")
+            lyricsState = .error(String(localized: "Missing artist or title."))
             return
         }
         lyricsState = .loading
@@ -179,9 +179,9 @@ struct MetadataView: View {
                     .lazy
                     .compactMap { $0.plainLyrics?.trimmingCharacters(in: .whitespacesAndNewlines) }
                     .first { !$0.isEmpty }
-                lyricsState = lyrics.map(LyricsState.loaded) ?? .error("No lyrics found.")
+                lyricsState = lyrics.map(LyricsState.loaded) ?? .error(String(localized: "No lyrics found."))
             } catch {
-                lyricsState = .error("Lyrics lookup failed: \(error.localizedDescription)")
+                lyricsState = .error(String(localized: "Lyrics lookup failed: \(error.localizedDescription)"))
             }
         }
     }

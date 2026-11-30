@@ -15,7 +15,7 @@ struct StationEditor: View {
 
             Section {
                 HStack {
-                    Button(isRefreshing ? "Refreshing…" : "Refresh Details") {
+                    Button(isRefreshing ? String(localized: "Refreshing…") : String(localized: "Refresh Details")) {
                         onRefresh(station)
                     }
                     .disabled(isRefreshing)

@@ -37,7 +37,7 @@ struct HeaderView: View {
                 .frame(width: 22)
             }
             .buttonStyle(.borderedProminent)
-            .help(player.isPlaying ? "Pause" : "Play")
+            .help(player.isPlaying ? Text("Pause") : Text("Play"))
             .disabled(player.currentStation == nil)
         }
     }

@@ -100,7 +100,7 @@ final class AudioDeviceManager: ObservableObject {
             guard hasOutputChannels(deviceID: id),
                   let uid = stringProperty(kAudioDevicePropertyDeviceUID, of: id)
             else { return nil }
-            let name = stringProperty(kAudioObjectPropertyName, of: id) ?? "Unknown Device"
+            let name = stringProperty(kAudioObjectPropertyName, of: id) ?? String(localized: "Unknown Device")
             return (id: id, uid: uid, name: name)
         }
     }

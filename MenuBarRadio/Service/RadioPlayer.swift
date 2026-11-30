@@ -150,22 +150,22 @@ final class RadioPlayer: NSObject, ObservableObject {
     var menuBarTooltip: String {
         var lines: [String] = []
         if let stationName = currentStation?.name {
-            lines.append("Station: \(stationName)")
+            lines.append(String(localized: "Station: \(stationName)"))
         }
         if let title = nowPlaying.title {
-            lines.append("Title: \(title)")
+            lines.append(String(localized: "Title: \(title)"))
         }
         if let artist = nowPlaying.artist {
-            lines.append("Artist: \(artist)")
+            lines.append(String(localized: "Artist: \(artist)"))
         }
         if let album = nowPlaying.album {
-            lines.append("Album: \(album)")
+            lines.append(String(localized: "Album: \(album)"))
         }
         if let year = nowPlaying.year {
-            lines.append("Year: \(year)")
+            lines.append(String(localized: "Year: \(year)"))
         }
         lines.append(contentsOf: nowPlaying.displayExtraLines.prefix(8))
-        return lines.isEmpty ? "Streaming Radio" : lines.joined(separator: "\n")
+        return lines.isEmpty ? String(localized: "Streaming Radio") : lines.joined(separator: "\n")
     }
 
     /// UID handed to other players (e.g. the directory preview) so they use the same output.
@@ -361,7 +361,7 @@ final class RadioPlayer: NSObject, ObservableObject {
               url.scheme != nil
         else {
             player.replaceCurrentItem(with: nil)
-            playbackError = "Invalid stream URL."
+            playbackError = String(localized: "Invalid stream URL.")
             return
         }
 
@@ -400,19 +400,19 @@ final class RadioPlayer: NSObject, ObservableObject {
         guard isPlaying, let stationID = currentStation?.id else { return }
         reconnectTask?.cancel()
 
-        let reason = error?.localizedDescription ?? "Stream ended unexpectedly."
+        let reason = error?.localizedDescription ?? String(localized: "Stream ended unexpectedly.")
         log.error("Playback failure (attempt \(self.reconnectAttempts + 1)): \(reason, privacy: .public)")
 
         guard reconnectAttempts < Self.maxReconnectAttempts else {
             pause()
-            playbackError = "Stream unavailable: \(reason)"
+            playbackError = String(localized: "Stream unavailable: \(reason)")
             return
         }
 
         reconnectAttempts += 1
         let delay = min(2 * pow(2, Double(reconnectAttempts - 1)), 30)
         isBuffering = true
-        playbackError = "Connection lost – reconnecting (\(reconnectAttempts)/\(Self.maxReconnectAttempts))…"
+        playbackError = String(localized: "Connection lost – reconnecting (\(reconnectAttempts)/\(Self.maxReconnectAttempts))…")
 
         reconnectTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))

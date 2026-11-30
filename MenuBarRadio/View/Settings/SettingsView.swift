@@ -75,7 +75,7 @@ struct SettingsView: View {
         )) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(importErrorMessage ?? "Unknown error.")
+            Text(importErrorMessage ?? String(localized: "Unknown error."))
         }
         .fileImporter(
             isPresented: $isShowingImporter,
@@ -100,7 +100,7 @@ struct SettingsView: View {
                 throw NSError(
                     domain: "MenuBarRadio.Import",
                     code: 1,
-                    userInfo: [NSLocalizedDescriptionKey: "Missing security-scoped access for the selected file."]
+                    userInfo: [NSLocalizedDescriptionKey: String(localized: "Missing security-scoped access for the selected file.")]
                 )
             }
             let data = try Data(contentsOf: url)
@@ -136,7 +136,7 @@ struct SettingsView: View {
             let data = try encoder.encode(payload)
             try data.write(to: url, options: [.atomic])
         } catch {
-            importErrorMessage = "Could not export stations: \(error.localizedDescription)"
+            importErrorMessage = String(localized: "Could not export stations: \(error.localizedDescription)")
         }
     }
 

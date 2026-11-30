@@ -72,9 +72,9 @@ enum RadioDirectoryError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidRequest:
-            return "Could not create a valid search request."
+            return String(localized: "Could not create a valid search request.")
         case .invalidResponse:
-            return "Directory provider returned an invalid response."
+            return String(localized: "Directory provider returned an invalid response.")
         }
     }
 }
@@ -350,7 +350,7 @@ final class RadioDirectoryController: ObservableObject {
             results = try await provider.searchStations(query: query)
         } catch {
             results = []
-            errorMessage = "Search failed: \(error.localizedDescription)"
+            errorMessage = String(localized: "Search failed: \(error.localizedDescription)")
         }
     }
 
@@ -362,7 +362,7 @@ final class RadioDirectoryController: ObservableObject {
         }
 
         guard let url = station.preferredStreamURL else {
-            errorMessage = "No playable stream URL available for this station."
+            errorMessage = String(localized: "No playable stream URL available for this station.")
             return
         }
 
@@ -372,7 +372,7 @@ final class RadioDirectoryController: ObservableObject {
             .filter { $0 == .failed }
             .receive(on: DispatchQueue.main)
             .sink { [weak self, weak item] _ in
-                self?.errorMessage = "Preview failed: \(item?.error?.localizedDescription ?? "Unknown stream error")"
+                self?.errorMessage = String(localized: "Preview failed: \(item?.error?.localizedDescription ?? String(localized: "Unknown stream error"))")
                 self?.stopPreview()
             }
         previewPlayer.replaceCurrentItem(with: item)
@@ -386,7 +386,7 @@ final class RadioDirectoryController: ObservableObject {
             try? await Task.sleep(for: .seconds(5))
             guard let self, !Task.isCancelled, self.previewingStationID == station.id else { return }
             if self.previewPlayer.timeControlStatus != .playing {
-                self.errorMessage = "Preview stalled: stream may be unavailable."
+                self.errorMessage = String(localized: "Preview stalled: stream may be unavailable.")
             }
         }
     }
