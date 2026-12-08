@@ -2,26 +2,12 @@
 //  Update.swift
 //  MenuBarRadio
 //
-//  Einstellungen des Updaters (UpdateKit).
-//
 
-import Foundation
 import UpdateKit
 
 extension UpdateConfiguration {
+    /// The app stays in the sandbox, so a new version is only offered as a download.
     static var app: UpdateConfiguration {
-        var configuration = UpdateConfiguration(
-            appIdentifier: "MenuBarRadio",
-            publicKey: "L19zjFTJCqf7GbeI86mVh9eZa7KJISzn5+xjkc7CVis=")
-        #if DEBUG
-        // Zum Testen ohne Release: -UpdateTestEndpoint <check.json> -UpdateTestFolder <Ordner>
-        let defaults = UserDefaults.standard
-        if let endpoint = defaults.string(forKey: "UpdateTestEndpoint"),
-           let folder = defaults.string(forKey: "UpdateTestFolder") {
-            configuration.endpoint = URL(filePath: endpoint)
-            configuration.installFolders = [URL(filePath: folder, directoryHint: .isDirectory)]
-        }
-        #endif
-        return configuration
+        UpdateConfiguration(appIdentifier: "MenuBarRadio", action: .showDownloadLink)
     }
 }

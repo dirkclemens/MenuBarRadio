@@ -39,7 +39,6 @@ struct MenuBarRadioApp: App {
     @StateObject private var player: RadioPlayer
 
     init() {
-        SandboxMigration.run()      // first: the player reads the settings
         let player = RadioPlayer()
         _player = StateObject(wrappedValue: player)
 

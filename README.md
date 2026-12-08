@@ -48,7 +48,7 @@ MenuBarRadio is a macOS `MenuBarExtra` app for streaming internet radio with ric
   - configure recent track history length
   - show/hide Dock icon
   - launch at login
-  - updates itself: a new release is downloaded, checked and installed on restart
+  - tells you when a new version is available, with a link to the download
 - Auto-play last station on app launch (optional).
 - Restore artwork popup window on app launch (optional).
 - Volume control.
