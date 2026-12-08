@@ -5,6 +5,7 @@
 
 import AppKit
 import SwiftUI
+import UpdateKit
 
 /// Process entry point. When the app only hosts unit tests, a blank app is started
 /// instead so tests never start playback, touch settings or make network requests.
@@ -38,6 +39,7 @@ struct MenuBarRadioApp: App {
     @StateObject private var player: RadioPlayer
 
     init() {
+        SandboxMigration.run()      // first: the player reads the settings
         let player = RadioPlayer()
         _player = StateObject(wrappedValue: player)
 
@@ -50,7 +52,7 @@ struct MenuBarRadioApp: App {
             }
         }
 
-        UpdateChecker.checkForUpdate()
+        Updater.shared.start(.app)
     }
 
     var body: some Scene {

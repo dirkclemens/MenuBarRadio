@@ -1,5 +1,6 @@
 import AboutKit
 import SwiftUI
+import UpdateKit
 
 /// Footer actions row (settings, about + quit).
 struct FooterActionsView: View {
@@ -17,6 +18,12 @@ struct FooterActionsView: View {
             }
             .foregroundColor(.secondary)
             .help("About MenuBar Radio")
+            Button(action: { Updater.shared.checkNow() }) {
+                Image(systemName: "arrow.triangle.2.circlepath")
+                    .font(.system(size: 12))
+            }
+            .foregroundColor(.secondary)
+            .help("Check for Updates…")
             Button(action: { NSApp.terminate(nil) }) {
                 Image(systemName: "power")
                     .font(.system(size: 12))

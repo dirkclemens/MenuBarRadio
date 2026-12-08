@@ -48,6 +48,7 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			files = (
 				F4DFF3378EB661E8757B515E /* AboutKit in Frameworks */,
+				7E1A0C4D2B9F4E0100AA0001 /* UpdateKit in Frameworks */,
 			);
 		};
 		43CE44E42F5F465F00F599AD /* Frameworks */ = {
@@ -107,6 +108,7 @@
 			productType = "com.apple.product-type.application";
 			packageProductDependencies = (
 				40C28E107C586A4537FF1C03 /* AboutKit */,
+				7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */,
 			);
 		};
 		43CE44E22F5F465F00F599AD /* MenuBarRadioTests */ = {
@@ -171,6 +173,7 @@
 			);
 			packageReferences = (
 				3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */,
+				7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -379,7 +382,7 @@
 				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = BXZ479CGUZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -428,7 +431,7 @@
 				CURRENT_PROJECT_VERSION = 3;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = BXZ479CGUZ;
-				ENABLE_APP_SANDBOX = YES;
+				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
@@ -544,7 +547,18 @@
 			package = 3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */;
 			productName = AboutKit;
 		};
+		7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UpdateKit;
+		};
 /* End XCSwiftPackageProductDependency section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../UpdateKit;
+		};
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
 		3438F3EABECCC66412F9EA1A /* XCRemoteSwiftPackageReference "AboutKit" */ = {
@@ -559,6 +573,7 @@
 
 /* Begin PBXBuildFile section */
 		F4DFF3378EB661E8757B515E /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = 40C28E107C586A4537FF1C03 /* AboutKit */; };
+		7E1A0C4D2B9F4E0100AA0001 /* UpdateKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */; };
 /* End PBXBuildFile section */
 	};
 	rootObject = 43CE44BA2F5F465F00F599AD /* Project object */;
