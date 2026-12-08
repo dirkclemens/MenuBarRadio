@@ -163,6 +163,19 @@ struct SongHistoryEntry: Identifiable, Codable, Equatable {
         self.stationName = stationName
         self.playedAt = playedAt
     }
+
+    /// Takes over album and release date of this track; known values are never cleared.
+    mutating func addDetails(from metadata: NowPlayingMetadata) {
+        if let album = metadata.album, !album.isEmpty {
+            self.album = album
+        }
+        if let year = metadata.releaseYear ?? metadata.year, !year.isEmpty {
+            releaseYear = year
+        }
+        if let date = metadata.formattedReleaseDate() {
+            releaseDate = date
+        }
+    }
 }
 
 /// Controls which fields appear in the menu bar label.

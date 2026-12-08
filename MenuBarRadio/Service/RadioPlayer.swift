@@ -340,12 +340,21 @@ final class RadioPlayer: NSObject, ObservableObject {
             }
             .store(in: &cancellables)
 
+        // @Published emits before the value is stored: inside the sink, `nowPlaying` still
+        // describes the previous track. Only use the metadata passed in.
         $nowPlaying
-            .map { TrackFingerprint(metadata: $0) }
-            .removeDuplicates()
-            .sink { [weak self] fingerprint in
-                self?.scheduleEnrichment(for: fingerprint)
-                self?.recordHistory(for: fingerprint)
+            .scan((previous: TrackFingerprint?.none, metadata: NowPlayingMetadata(), isNewTrack: false)) { state, metadata in
+                let fingerprint = TrackFingerprint(metadata: metadata)
+                return (fingerprint, metadata, fingerprint != state.previous)
+            }
+            .sink { [weak self] state in
+                if state.isNewTrack {
+                    self?.scheduleEnrichment(for: state.previous, current: state.metadata)
+                    self?.recordHistory(for: state.previous, metadata: state.metadata)
+                } else {
+                    // Album and year usually arrive a few seconds after the title.
+                    self?.completeHistory(for: state.previous, metadata: state.metadata)
+                }
             }
             .store(in: &cancellables)
 
@@ -682,12 +691,12 @@ final class RadioPlayer: NSObject, ObservableObject {
     // MARK: - Enrichment
 
     /// Debounced enrichment lookup for the current track (year/artwork).
-    private func scheduleEnrichment(for fingerprint: TrackFingerprint?) {
+    private func scheduleEnrichment(for fingerprint: TrackFingerprint?, current: NowPlayingMetadata) {
         metadataEnrichmentTask?.cancel()
         guard let fingerprint else { return }
         let key = fingerprint.cacheKey
-        let alreadyEnriched = nowPlaying.extra["enrichment_key"] == key
-            && (nowPlaying.year?.isEmpty == false || nowPlaying.extra["enrichment_source"] != nil)
+        let alreadyEnriched = current.extra["enrichment_key"] == key
+            && (current.year?.isEmpty == false || current.extra["enrichment_source"] != nil)
         guard !alreadyEnriched else { return }
 
         metadataEnrichmentTask = Task { [weak self, enrichmentService] in
@@ -733,7 +742,7 @@ final class RadioPlayer: NSObject, ObservableObject {
 
     // MARK: - History
 
-    private func recordHistory(for fingerprint: TrackFingerprint?) {
+    private func recordHistory(for fingerprint: TrackFingerprint?, metadata: NowPlayingMetadata) {
         guard songHistoryLimit > 0 else {
             if !songHistory.isEmpty { songHistory.removeAll() }
             return
@@ -751,21 +760,31 @@ final class RadioPlayer: NSObject, ObservableObject {
             return
         }
         if let last = songHistory.first, last.artist == artist, last.title == title {
+            completeHistory(for: fingerprint, metadata: metadata)
             return
         }
 
-        let entry = SongHistoryEntry(
+        var entry = SongHistoryEntry(
             artist: artist,
             title: title,
-            album: nowPlaying.album,
-            releaseYear: nowPlaying.releaseYear ?? nowPlaying.year,
-            releaseDate: nowPlaying.formattedReleaseDate(),
             stationName: currentStation?.name,
             playedAt: Date()
         )
+        entry.addDetails(from: metadata)
         log.debug("Adding to history: \(artist) - \(title)")
         songHistory.insert(entry, at: 0)
         trimSongHistory()
+    }
+
+    /// Adds album and year to the newest entry once they are known for that track.
+    private func completeHistory(for fingerprint: TrackFingerprint?, metadata: NowPlayingMetadata) {
+        guard let fingerprint, var entry = songHistory.first,
+              entry.artist == fingerprint.artist, entry.title == fingerprint.title
+        else { return }
+        entry.addDetails(from: metadata)
+        if entry != songHistory.first {
+            songHistory[0] = entry
+        }
     }
 
     private func trimSongHistory() {
