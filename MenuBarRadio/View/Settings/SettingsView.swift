@@ -125,7 +125,8 @@ struct SettingsView: View {
         savePanel.allowedContentTypes = [.json]
         savePanel.canCreateDirectories = true
         savePanel.isExtensionHidden = false
-        savePanel.nameFieldStringValue = "MenuBarRadioStations.json"
+        let today = Date().formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
+        savePanel.nameFieldStringValue = "MenuBarRadioStations-\(today).json"
 
         guard savePanel.runModal() == .OK, let url = savePanel.url else { return }
 
