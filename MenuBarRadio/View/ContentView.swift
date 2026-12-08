@@ -16,5 +16,6 @@ struct ContentView: View {
         }
         .padding(14)
         .frame(width: 360)
+        .background(.windowBackground)
     }
 }
